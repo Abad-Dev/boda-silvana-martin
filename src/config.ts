@@ -27,9 +27,9 @@ export const LINKS = {
 // Confirmaciones (RSVP) en GUEST. La llave es pública: vive en el JS de la página
 // y GUEST solo acepta envíos desde los dominios registrados para esta boda.
 export const GUEST_RSVP = {
-  apiKey: 'gk_ac08a80c7777c9e4bed41bb078c68526330589afaa00f295',
+  apiKey: 'gk_dfcdb2bc1e4889c46dc05f60b48c6c90cf3a3ca7e1d8c924',
   // En desarrollo apunta al GUEST local; se puede forzar con PUBLIC_GUEST_API_URL.
   baseUrl:
     import.meta.env.PUBLIC_GUEST_API_URL ??
-    (import.meta.env.DEV ? 'http://localhost:3000' : 'https://guest-peru-demo.netlify.app'),
+    (import.meta.env.DEV ? 'http://localhost:3000' : 'https://guest.pe'),
 };
