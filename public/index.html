@@ -338,71 +338,94 @@ body.ready .hero .tx>:nth-child(1){transition-delay:.6s}body.ready .hero .tx>:nt
 
 <!-- REGALOS -->
 <style>
-.gtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#ffffff1f;border-radius:999px;padding:4px;margin-bottom:6px}
-.gbox .gt{min-height:40px;padding:0 6px;border:0;border-radius:999px;background:none;color:#fff;font:500 11px Montserrat;letter-spacing:.06em;cursor:pointer}
-.gbox .gt[aria-selected=true]{background:#fdfaf3;color:var(--acc)}
-.gbox .row span{letter-spacing:0;font-size:13.5px;white-space:nowrap}
-.gbox .row small{white-space:normal}
-.gp[hidden]{display:none}
-.gbox[hidden]{display:none}
-.gbox .gh{margin:18px 0 8px;text-align:left}
-.gbox .gh em{font-style:normal;opacity:.75;letter-spacing:.12em}
-.gopts{display:grid;gap:8px;margin-top:10px}
-.gopt{display:block;position:relative;cursor:pointer}
-.gopt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.gopt span{display:grid;gap:2px;padding:12px 14px;border:1px solid #ffffff59;border-radius:14px;transition:.2s}
-.gopt b{font:500 15px "Cormorant Garamond",serif;letter-spacing:.02em;font-size:18px}
-.gopt small{font:400 12px/1.35 Montserrat;opacity:.85}
-.gopt input:checked+span{background:#fdfaf3;color:var(--acc);border-color:#fdfaf3}
-.gopt input:focus-visible+span{outline:2px solid #fff;outline-offset:2px}
-.gchips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
-.gchips button{flex:1;min-width:58px;min-height:40px;padding:0 10px;border:1px solid #ffffff73;border-radius:999px;background:none;color:#fff;font:500 13px Montserrat;cursor:pointer;text-transform:none;letter-spacing:.04em}
-.gchips button[aria-pressed=true]{background:#fdfaf3;color:var(--acc);border-color:#fdfaf3}
-.gin{width:100%;min-height:46px;margin-bottom:8px;border-radius:999px;border:1px solid #ffffff66;background:#ffffff14;color:#fff;font:400 15px Montserrat;padding:0 16px}
-.gin::placeholder{color:#ffffffa6}
+.gopen{display:block;width:min(100%,360px);min-height:56px;margin:6px auto 0;padding:0 24px;border:0;border-radius:999px;background:var(--acc);color:#fff;font:600 12px Montserrat;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;box-shadow:0 12px 26px #3f4a2e33;transition:.2s}
+.gopen:hover{background:var(--acc2)}
+.gopen[hidden]{display:none}
+html.gm-open{overflow:hidden}
+dialog.gm{border:0;padding:0;margin:auto;background:transparent;max-width:none;max-height:none;overflow:visible;color:var(--ink)}
+dialog.gm::backdrop{background:#2f272373;backdrop-filter:blur(3px)}
+.gmc{position:relative;width:min(460px,calc(100vw - 20px));max-height:calc(100dvh - 20px);overflow-y:auto;overscroll-behavior:contain;background:var(--card);border-radius:22px;box-shadow:0 30px 80px -20px #2f272380;padding:26px 22px 20px;text-align:left}
+dialog.gm[open] .gmc{animation:gmIn .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes gmIn{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.gmx{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;border-radius:50%;background:#efe8db;color:var(--soft);font:400 22px/1 Montserrat;cursor:pointer}
+.gmh{text-align:center;margin:0 20px 16px}
+.gmh h2{margin:0;font:italic 500 30px/1.1 "Cormorant Garamond",serif;color:var(--ink)}
+.gmp{margin-top:12px}
+.gmp span{display:block;font:500 10px Montserrat;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
+.gmbar{height:3px;margin-top:8px;border-radius:3px;background:var(--line);overflow:hidden}
+.gmbar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.gmb{display:grid;gap:10px}
+.gmt{margin:6px 0 0;font:500 10px Montserrat;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
+.gmt em{font-style:normal;letter-spacing:.1em;opacity:.8}
+.go{display:flex;gap:12px;align-items:center;width:100%;padding:10px;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);text-align:left;cursor:pointer;transition:.2s}
+.go img{flex:none;width:64px;height:64px;border-radius:12px;object-fit:cover}
+.go .gph{flex:none;width:64px;height:64px;border-radius:12px;background:#eef0e8;display:grid;place-items:center;color:var(--acc);font:400 26px "Cormorant Garamond",serif}
+.go b{display:block;font:500 19px/1.15 "Cormorant Garamond",serif}
+.go small{display:block;margin-top:3px;font:400 12px/1.35 Montserrat;color:var(--soft)}
+.go[aria-pressed=true]{border-color:var(--acc);background:#f1f4ec;box-shadow:0 0 0 1px var(--acc) inset}
+.go.pay{padding:14px 16px}
+.go.pay b{font-size:21px}
+.gin{width:100%;min-height:46px;border-radius:999px;border:1px solid #d9cfbf;background:#fff;color:var(--ink);font:400 15px Montserrat;padding:0 16px}
+.gin::placeholder{color:#9b9186}
+.gin:focus,.go:focus-visible,.gchip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .gf2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gseg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:999px;background:#e9e1d3}
+.gseg button{min-height:38px;border:0;border-radius:999px;background:none;color:var(--ink);font:500 12px Montserrat;cursor:pointer}
+.gseg button[aria-pressed=true]{background:var(--acc);color:#fff}
+.gchips{display:flex;gap:8px;flex-wrap:wrap}
+.gchip{flex:1;min-width:56px;white-space:nowrap;min-height:42px;padding:0 10px;border:1px solid #d9cfbf;border-radius:999px;background:#fff;color:var(--ink);font:500 13px Montserrat;cursor:pointer}
+.gchip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.gacc{border:1px solid var(--line);border-radius:16px;background:#fff;padding:6px 14px}
+.gacc .who{margin:8px 0 4px;font:italic 400 19px "Cormorant Garamond",serif;text-align:center}
+.grow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.grow:first-of-type{border-top:0}
+.grow span{display:grid;gap:2px;font-size:13.5px;font-variant-numeric:tabular-nums;letter-spacing:0;overflow-wrap:anywhere}
+.grow small{font:500 10px Montserrat;letter-spacing:.2em;color:var(--soft)}
+.gcopy{flex:none;min-height:34px;padding:0 14px;border:1px solid var(--acc);border-radius:999px;background:none;color:var(--acc);font:600 10px Montserrat;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.gnote{margin:2px 0 0;text-align:center;font:400 12px/1.5 Montserrat;color:var(--soft)}
+.gframe{width:100%;height:640px;border:0;border-radius:14px;background:#fff}
+.glink{display:block;text-align:center;font:400 12px Montserrat;color:var(--soft);text-decoration:underline}
+#gmMsg{margin:12px 0 0;text-align:center;font:italic 400 17px/1.4 "Cormorant Garamond",serif;color:var(--acc2)}
+#gmMsg:empty{display:none}
+#gmMsg.err{color:#a0463a}
+.gmf{display:flex;gap:10px;margin-top:16px}
+.gmf button{min-height:50px;border-radius:999px;font:600 12px Montserrat;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.gb1{flex:1;border:0;background:var(--acc);color:#fff}
+.gb1:hover{background:var(--acc2)}
+.gb1[disabled]{opacity:.6;cursor:wait}
+.gb2{padding:0 20px;border:1px solid #d9cfbf;background:none;color:var(--ink)}
+.gmf [hidden]{display:none}
 .gh0{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.gbox .gsend{display:block;width:100%;min-height:54px;margin-top:10px;padding:0 18px;background:#fdfaf3;color:var(--acc);font:600 12px Montserrat;letter-spacing:.14em}
-.gbox .gsend[disabled]{opacity:.6;cursor:wait}
-#gMsg2{margin:12px 0 0;text-align:center;font:italic 400 18px/1.4 "Cormorant Garamond",serif}
-#gMsg2:empty{display:none}
-#gMsg2.err{color:#ffd9d2}
-.gnote{margin:12px 0 0;text-align:center;font:400 12px/1.5 Montserrat;opacity:.8}
-.gbox .gp{margin-bottom:0}
-.gbox{max-width:420px;margin:16px auto 0;background:var(--acc);color:#fff;border-radius:20px;padding:26px 22px 18px;box-shadow:0 14px 30px #3f4a2e2e;text-align:left}
-.gbox h3{margin:0;text-align:center;font:500 12px Montserrat;letter-spacing:.24em}
-.gbox .who{margin:6px 0 14px;text-align:center;font:italic 400 19px "Cormorant Garamond",serif}
-.gbox .row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #ffffff38}
-.gbox .row span{display:grid;gap:2px;font-size:15px;font-variant-numeric:tabular-nums;letter-spacing:.03em}
-.gbox .row small{font:500 10px Montserrat;letter-spacing:.2em;opacity:.8}
-.gbox button{flex:none;background:#fff;color:var(--acc);border:0;border-radius:999px;padding:9px 14px;font:600 10px Montserrat;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;min-height:36px}
+.gok{text-align:center;padding:14px 6px 4px}
+.gok .gsel{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--acc);color:#fff;box-shadow:0 0 0 6px #6e7f6333}
+.gok svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.gok h3{margin:14px 0 6px;font:italic 500 28px "Cormorant Garamond",serif}
+.gok p{margin:0;font:400 15px/1.5 Montserrat;color:var(--soft)}
+@media (max-width:380px){.gf2{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){dialog.gm[open] .gmc{animation:none}}
 </style>
 <section class="sec gift" id="regalos">
   <div class="wrap rv">
     <h2 class="sub">Un detalle con cariño</h2>
     <div class="orn"><i></i><b></b><i></i></div>
     <p class="txt" style="margin-bottom:14px">Tu presencia es nuestro mejor regalo. Si deseas tener un detalle con nosotros, aquí puedes hacerlo.</p>
-    <div class="gbox" id="gbox" hidden>
-      <form id="gForm" novalidate>
-        <h3>ELIGE TU DETALLE</h3>
-        <div id="gOpts" class="gopts"></div>
-        <h3 class="gh">MONTO <em>(OPCIONAL)</em></h3>
-        <div class="gtabs" id="gMon" role="tablist" hidden></div>
-        <div class="gchips" id="gAmt"></div>
-        <input class="gin" type="text" id="gMonto" inputmode="decimal" placeholder="Otro monto" maxlength="9" autocomplete="off">
-        <h3 class="gh">TRANSFIERE A</h3>
-        <div id="gCtas"></div>
-        <h3 class="gh">TUS DATOS</h3>
-        <div class="gf2"><input class="gin" type="text" id="gNom" placeholder="Nombre" autocomplete="given-name" maxlength="60"><input class="gin" type="text" id="gApe" placeholder="Apellidos" autocomplete="family-name" maxlength="80"></div>
-        <input class="gin" type="text" id="gCor" placeholder="Correo (opcional)" autocomplete="email" inputmode="email" maxlength="120">
-        <input class="gin" type="text" id="gRef" placeholder="N.º de operación (opcional)" maxlength="80">
-        <input class="gh0" type="text" id="gWeb" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button type="button" id="gSend" class="gsend">Registrar mi regalo</button>
-        <p id="gMsg2" role="status" aria-live="polite"></p>
-        <p class="gnote">Haz tu transferencia a la cuenta indicada y luego registra tu regalo aquí: así los novios sabrán que viene de ti.</p>
-      </form>
-    </div>
+    <button type="button" class="gopen" id="gOpen" hidden>Hacer un regalo</button>
+  </div>
 </section>
+
+<dialog id="gModal" class="gm" aria-labelledby="gmT">
+  <div class="gmc">
+    <button type="button" class="gmx" id="gmX" aria-label="Cerrar">&times;</button>
+    <header class="gmh">
+      <h2 id="gmT">Un detalle con cariño</h2>
+      <div class="gmp" id="gmP"><span id="gmS"></span><div class="gmbar"><i id="gmB"></i></div></div>
+    </header>
+    <div class="gmb" id="gmBody"></div>
+    <input class="gh0" type="text" id="gWeb" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p id="gmMsg" role="status" aria-live="polite"></p>
+    <div class="gmf"><button type="button" class="gb2" id="gBack">Atrás</button><button type="button" class="gb1" id="gNext">Continuar</button></div>
+  </div>
+</dialog>
 
 <!-- CONFIRMACIÓN -->
 <style>
@@ -621,63 +644,141 @@ sendBtn.onclick=async()=>{
 };
 
 
-// ---- Regalos → API de GUEST (opciones y cuentas vivas; el aporte queda registrado) ----
+// ---- Regalos → modal con pasos (API de GUEST: opciones, cuentas, transferencia y tarjeta) ----
 {
-const GIFT_URL='https://guest.pe/api/v1/gift/'+RSVP_KEY;
-const gbox=$('#gbox'),gOpts=$('#gOpts'),gCtas=$('#gCtas'),gAmt=$('#gAmt'),gMon=$('#gMon'),gMsg=$('#gMsg2'),gSend=$('#gSend');
-const sym={PEN:'S/',USD:'$'},lbl={PEN:'Soles',USD:'Dólares'};
-let cuentas=[],moneda='PEN',monto=null,optionId=null,gStarted=Date.now(),gDone=false;
-const gsay=(m,err)=>{gMsg.textContent=m;gMsg.classList.toggle('err',!!err)};
-const el=(tag,props,...kids)=>{const n=document.createElement(tag);Object.assign(n,props||{});kids.forEach(k=>n.append(k));return n};
-const copyRow=(label,txt,val)=>{const r=el('div',{className:'row'});const s=el('span');s.append(el('small',{textContent:label}),document.createTextNode(txt));const b=el('button',{type:'button',textContent:'Copiar'});b.dataset.copy=val;r.append(s,b);return r};
-const renderCuentas=()=>{
-  gCtas.replaceChildren();
-  cuentas.filter(c=>c.moneda===moneda).forEach(c=>{
-    const p=el('div',{className:'gp'});
-    if(c.titular)p.append(el('p',{className:'who',textContent:c.titular}));
-    p.append(copyRow(c.banco.toUpperCase()+' · CUENTA',c.numeroCuenta,c.numeroCuenta));
-    if(c.numeroCuentaInterbancaria)p.append(copyRow('CCI',c.numeroCuentaInterbancaria,c.numeroCuentaInterbancaria));
-    gCtas.append(p);
+const API='https://guest.pe/api/v1/gift/'+RSVP_KEY, PAY='https://guest.pe/regalo/'+RSVP_KEY, PAY_ORIGIN='https://guest.pe';
+const modal=$('#gModal'),bodyEl=$('#gmBody'),msgEl=$('#gmMsg'),backB=$('#gBack'),nextB=$('#gNext'),openB=$('#gOpen');
+const sym={PEN:'S/',USD:'$'},AMTS=[50,100,150,200],EMAIL=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const el=(tag,props,...kids)=>{const n=document.createElement(tag);if(props)Object.assign(n,props);kids.forEach(k=>n.append(k));return n};
+const S={opts:[],cuentas:[],card:false,transf:true,step:0,optionId:null,monto:null,moneda:'PEN',nombre:'',apellidos:'',correo:'',telefono:'',metodo:null,referencia:'',done:false,sending:false,started:0};
+const steps=()=>S.card&&S.transf?['opcion','datos','metodo','pago']:['opcion','datos','pago'];
+const LABEL={opcion:'Elige tu detalle',datos:'Tus datos',metodo:'Elige cómo pagar',pago:'Pago'};
+const say=(m,err)=>{msgEl.textContent=m||'';msgEl.classList.toggle('err',!!err)};
+const money=(v,m)=>sym[m]+' '+Number(v).toFixed(2);
+const field=(ph,key,props)=>{const i=el('input',Object.assign({className:'gin',type:'text',placeholder:ph,value:S[key]},props));i.addEventListener('input',()=>{S[key]=i.value;say('')});return i};
+const chip=(txt,on,fn)=>{const b=el('button',{type:'button',className:'gchip',textContent:txt});b.setAttribute('aria-pressed',on);b.onclick=fn;return b};
+
+function stepOpcion(){
+  bodyEl.append(el('p',{className:'gmt',textContent:'Elige tu detalle'}));
+  S.opts.forEach(o=>{
+    const b=el('button',{type:'button',className:'go'});b.setAttribute('aria-pressed',S.optionId===o.id);
+    b.append(o.imageUrl?el('img',{src:o.imageUrl,alt:'',loading:'lazy'}):el('span',{className:'gph',textContent:'♡'}));
+    const tx=el('span');tx.append(el('b',{textContent:o.titulo}));if(o.descripcion)tx.append(el('small',{textContent:o.descripcion}));b.append(tx);
+    b.onclick=()=>{S.optionId=o.id;bodyEl.querySelectorAll('.go').forEach(x=>x.setAttribute('aria-pressed',x===b));say('')};
+    bodyEl.append(b);
   });
-};
-const renderAmts=()=>{
-  gAmt.replaceChildren(...[50,100,150,200].map(v=>{const b=el('button',{type:'button',textContent:sym[moneda]+' '+v});b.setAttribute('aria-pressed',monto===v);b.onclick=()=>{monto=monto===v?null:v;$('#gMonto').value='';renderAmts()};return b}));
-};
-const setMoneda=m=>{moneda=m;[...gMon.children].forEach(b=>b.setAttribute('aria-selected',b.dataset.m===m));renderCuentas();renderAmts()};
-fetch(GIFT_URL).then(r=>r.ok?r.json():null).then(d=>{
-  if(!d||!d.habilitado||!d.opciones.length||!d.cuentas.length){$('#regalos').hidden=true;return}
-  cuentas=d.cuentas;
-  d.opciones.forEach((o,k)=>{
-    const lab=el('label',{className:'gopt'});
-    const inp=el('input',{type:'radio',name:'gopt',value:o.id,checked:k===0});
-    const box=el('span');box.append(el('b',{textContent:o.titulo}));
-    if(o.descripcion)box.append(el('small',{textContent:o.descripcion}));
-    lab.append(inp,box);gOpts.append(lab);
-    if(k===0)optionId=o.id;
-    inp.onchange=()=>{optionId=o.id};
+}
+function stepDatos(){
+  bodyEl.append(el('p',{className:'gmt',textContent:'Tus datos'}));
+  const two=el('div',{className:'gf2'});two.append(field('Nombre','nombre',{autocomplete:'given-name',maxLength:60}),field('Apellidos','apellidos',{autocomplete:'family-name',maxLength:80}));
+  bodyEl.append(two,field(S.card?'Correo (para tu constancia)':'Correo (opcional)','correo',{type:'email',autocomplete:'email',inputMode:'email',maxLength:120}),field('Celular (opcional)','telefono',{type:'tel',autocomplete:'tel',inputMode:'tel',maxLength:20}));
+  bodyEl.append(el('p',{className:'gmt',innerHTML:'Monto <em>'+(S.card&&!S.transf?'':'(opcional)')+'</em>'}));
+  const monedas=S.card?['PEN','USD']:[...new Set(S.cuentas.map(c=>c.moneda))];
+  const chips=el('div',{className:'gchips'}),custom=field('Otro monto','_m',{inputMode:'decimal',maxLength:9,value:AMTS.includes(S.monto)?'':(S.monto||'')});
+  const draw=()=>{chips.replaceChildren(...AMTS.map(v=>chip(sym[S.moneda]+' '+v,S.monto===v,()=>{S.monto=S.monto===v?null:v;custom.value='';draw();say('')})))};
+  custom.addEventListener('input',()=>{const v=parseFloat(custom.value.replace(',','.'));S.monto=Number.isFinite(v)&&v>0?v:null;draw()});
+  if(monedas.length>1){const seg=el('div',{className:'gseg',role:'group'});monedas.forEach(m=>{const b=el('button',{type:'button',textContent:m==='PEN'?'S/ Soles':'$ Dólares'});b.setAttribute('aria-pressed',S.moneda===m);b.onclick=()=>{S.moneda=m;seg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};seg.append(b)});bodyEl.append(seg)}
+  else S.moneda=monedas[0]||'PEN';
+  draw();bodyEl.append(chips,custom);
+}
+function stepMetodo(){
+  bodyEl.append(el('p',{className:'gmt',textContent:'Elige cómo pagar'}));
+  [['tarjeta','Tarjeta de crédito o débito','Pago inmediato y seguro con Izipay.'],['transferencia','Transferencia bancaria','Transfiere desde tu banco y registra tu regalo.']].forEach(([k,t,d])=>{
+    const b=el('button',{type:'button',className:'go pay'});b.setAttribute('aria-pressed',S.metodo===k);
+    const tx=el('span');tx.append(el('b',{textContent:t}),el('small',{textContent:d}));b.append(tx);
+    b.onclick=()=>{S.metodo=k;bodyEl.querySelectorAll('.go').forEach(x=>x.setAttribute('aria-pressed',x===b));say('')};
+    bodyEl.append(b);
   });
-  const mons=[...new Set(cuentas.map(c=>c.moneda))];
-  moneda=mons.includes('PEN')?'PEN':mons[0];
-  if(mons.length>1){gMon.hidden=false;gMon.style.gridTemplateColumns='repeat('+mons.length+',1fr)';mons.forEach(m=>{const b=el('button',{type:'button',className:'gt',textContent:lbl[m]});b.dataset.m=m;b.onclick=()=>setMoneda(m);gMon.append(b)})}
-  setMoneda(moneda);
-  gbox.hidden=false;
-}).catch(()=>{$('#regalos').hidden=true});
-$('#gMonto').addEventListener('input',e=>{const v=parseFloat(e.target.value.replace(',','.'));monto=Number.isFinite(v)&&v>0?v:null;renderAmts();});
-gSend.onclick=async()=>{
-  if(gDone)return;
-  const nombre=$('#gNom').value.trim(),apellidos=$('#gApe').value.trim();
-  if(!optionId){gsay('Elige tu detalle.',true);return}
-  if(!nombre||!apellidos){gsay('Escribe tu nombre y apellidos.',true);return}
-  const body={nombre,apellidos,optionId,moneda,correo:$('#gCor').value.trim(),referencia:$('#gRef').value.trim(),website:$('#gWeb').value,startedAt:gStarted};
-  if(monto)body.monto=monto;
-  gSend.disabled=true;gsay('Registrando…');
+}
+const copyRow=(label,txt,val)=>{const r=el('div',{className:'grow'});const s=el('span');s.append(el('small',{textContent:label}),document.createTextNode(txt));const b=el('button',{type:'button',className:'gcopy',textContent:'Copiar'});b.onclick=async()=>{try{await navigator.clipboard.writeText(val);b.textContent='¡Copiado!'}catch(_){b.textContent='Mantén presionado'}setTimeout(()=>b.textContent='Copiar',1800)};r.append(s,b);return r};
+function payParams(){const q=new URLSearchParams();if(S.optionId)q.set('o',S.optionId);if(S.monto)q.set('m',String(S.monto));q.set('c',S.moneda);return q}
+function stepPago(){
+  if(S.metodo==='tarjeta'){
+    bodyEl.append(el('p',{className:'gmt',textContent:'Pago con tarjeta'}));
+    const f=el('iframe',{className:'gframe',title:'Pago con tarjeta',src:PAY+'?embed=1',allow:'payment *'});f.id='gFrame';
+    bodyEl.append(f,el('a',{className:'glink',href:PAY+'?'+payParams(),target:'_blank',rel:'noopener',textContent:'¿No carga? Pagar en una pestaña nueva'}));
+    return;
+  }
+  const cs=S.cuentas.filter(c=>c.moneda===S.moneda);
+  bodyEl.append(el('p',{className:'gmt',textContent:'Transfiere a'}));
+  if(!cs.length){bodyEl.append(el('p',{className:'gnote',textContent:'La transferencia está disponible en soles. Vuelve al paso anterior y elige soles.'}));return}
+  cs.forEach(c=>{const a=el('div',{className:'gacc'});if(c.titular)a.append(el('p',{className:'who',textContent:c.titular}));a.append(copyRow(c.banco.toUpperCase()+' · CUENTA',c.numeroCuenta,c.numeroCuenta));if(c.numeroCuentaInterbancaria)a.append(copyRow('CCI',c.numeroCuentaInterbancaria,c.numeroCuentaInterbancaria));bodyEl.append(a)});
+  bodyEl.append(field('N.º de operación (opcional)','referencia',{maxLength:80}),el('p',{className:'gnote',textContent:'Haz tu transferencia a la cuenta indicada y luego registra tu regalo aquí: así los novios sabrán que viene de ti.'}));
+}
+function stepOk(){
+  S.done=true;
+  const ok=el('div',{className:'gok'});ok.innerHTML='<span class="gsel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>';
+  ok.append(el('h3',{textContent:'¡Gracias por tu detalle!'}),el('p',{textContent:S.metodo==='tarjeta'?'Recibimos tu pago. Silvana y Martín lo recibirán con mucho cariño y te enviaremos la constancia a tu correo.':'Registramos tu regalo. Silvana y Martín lo recibirán con mucho cariño. 💍'}));
+  bodyEl.replaceChildren(ok);$('#gmP').hidden=true;backB.hidden=true;nextB.textContent='Cerrar';nextB.disabled=false;say('');
+}
+function render(){
+  const ss=steps(),cur=ss[S.step];
+  bodyEl.replaceChildren();say('');
+  $('#gmS').textContent='Paso '+(S.step+1)+' de '+ss.length+' · '+LABEL[cur];$('#gmB').style.width=((S.step+1)/ss.length*100)+'%';
+  ({opcion:stepOpcion,datos:stepDatos,metodo:stepMetodo,pago:stepPago})[cur]();
+  backB.hidden=S.step===0;
+  const card=cur==='pago'&&S.metodo==='tarjeta';
+  nextB.hidden=card;nextB.textContent=cur==='pago'?'Registrar mi regalo':'Continuar';
+  modal.querySelector('.gmc').scrollTop=0;
+}
+function validate(cur){
+  if(cur==='opcion'&&!S.optionId)return 'Elige tu detalle.';
+  if(cur==='datos'){
+    if(!S.nombre.trim()||!S.apellidos.trim())return 'Escribe tu nombre y apellidos.';
+    if(S.correo.trim()&&!EMAIL.test(S.correo.trim()))return 'Ingresa un correo válido.';
+    if(S.card&&!S.transf){if(!EMAIL.test(S.correo.trim()))return 'Ingresa tu correo para enviarte la constancia.';if(!S.monto||S.monto<1)return 'Indica un monto de al menos 1.'}
+  }
+  if(cur==='metodo'){
+    if(!S.metodo)return 'Elige cómo quieres pagar.';
+    if(S.metodo==='tarjeta'){if(!EMAIL.test(S.correo.trim()))return 'Para pagar con tarjeta vuelve al paso anterior e ingresa tu correo.';if(!S.monto||S.monto<1)return 'Para pagar con tarjeta vuelve al paso anterior e indica un monto de al menos 1.'}
+  }
+  return null;
+}
+async function register(){
+  if(S.sending)return;
+  const cs=S.cuentas.filter(c=>c.moneda===S.moneda);
+  if(!cs.length){say('Vuelve al paso anterior y elige soles.',true);return}
+  const body={nombre:S.nombre.trim(),apellidos:S.apellidos.trim(),optionId:S.optionId,moneda:S.moneda,correo:S.correo.trim(),telefono:S.telefono.trim(),referencia:S.referencia.trim(),website:$('#gWeb').value,startedAt:S.started};
+  if(S.monto)body.monto=S.monto;
+  S.sending=true;nextB.disabled=true;say('Registrando…');
   try{
-    const res=await fetch(GIFT_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    const res=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
     const d=await res.json().catch(()=>({}));
-    if(res.ok&&d.ok){gDone=true;gSend.textContent='¡Registrado!';gsay('¡Gracias por tu detalle! Silvana y Martín lo recibirán con mucho cariño. 💍')}
-    else{gSend.disabled=false;gsay(d.error||'No pudimos registrar tu regalo. Intenta de nuevo.',true)}
-  }catch(_){gSend.disabled=false;gsay('No hay conexión. Intenta de nuevo.',true)}
+    if(res.ok&&d.ok)stepOk();else{nextB.disabled=false;say(d.error||'No pudimos registrar tu regalo. Intenta de nuevo.',true)}
+  }catch(_){nextB.disabled=false;say('No hay conexión. Intenta de nuevo.',true)}
+  S.sending=false;
+}
+nextB.onclick=()=>{
+  if(S.done){modal.close();return}
+  const ss=steps(),cur=ss[S.step],m=validate(cur);
+  if(m){say(m,true);return}
+  if(cur==='pago'){register();return}
+  if(cur==='datos'&&!(S.card&&S.transf))S.metodo=S.card?'tarjeta':'transferencia';
+  S.step++;render();
 };
+backB.onclick=()=>{if(S.step>0){S.step--;render()}};
+function open(){
+  if(S.done){Object.assign(S,{done:false,step:0,metodo:null,referencia:''});$('#gmP').hidden=false;backB.hidden=false}
+  S.started=Date.now();render();modal.showModal();document.documentElement.classList.add('gm-open');
+}
+openB.onclick=open;$('#gmX').onclick=()=>modal.close();
+modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
+modal.addEventListener('close',()=>document.documentElement.classList.remove('gm-open'));
+// Pago con tarjeta incrustado: la página de GUEST pide los datos por mensaje (no por la URL) y avisa al pagar
+addEventListener('message',e=>{
+  if(e.origin!==PAY_ORIGIN)return;
+  const f=document.getElementById('gFrame');if(!f||e.source!==f.contentWindow)return;
+  if(e.data&&e.data.type==='guest-gift-ready')f.contentWindow.postMessage({type:'guest-gift-prefill',data:{nombre:S.nombre.trim(),apellidos:S.apellidos.trim(),correo:S.correo.trim(),telefono:S.telefono.trim(),optionId:S.optionId,monto:S.monto,moneda:S.moneda}},PAY_ORIGIN);
+  if(e.data&&e.data.type==='guest-gift-paid')stepOk();
+});
+fetch(API).then(r=>r.ok?r.json():null).then(d=>{
+  if(!d||!d.habilitado||!d.opciones.length){$('#regalos').hidden=true;return}
+  S.opts=d.opciones;S.cuentas=d.cuentas||[];
+  S.card=d.metodo_pago==='pasarela'||d.metodo_pago==='ambos';S.transf=d.metodo_pago!=='pasarela'&&S.cuentas.length>0;
+  if(!S.card&&!S.transf){$('#regalos').hidden=true;return}
+  S.optionId=S.opts[0].id;S.moneda=S.cuentas.some(c=>c.moneda==='PEN')||S.card?'PEN':S.cuentas[0].moneda;
+  openB.hidden=false;
+}).catch(()=>{$('#regalos').hidden=true});
 }
 
 // aparición
