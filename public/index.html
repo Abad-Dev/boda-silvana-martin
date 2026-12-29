@@ -385,8 +385,6 @@ dialog.gm[open] .gmc{animation:gmIn .3s cubic-bezier(.2,.8,.2,1)}
 .grow small{font:500 10px Montserrat;letter-spacing:.2em;color:var(--soft)}
 .gcopy{flex:none;min-height:34px;padding:0 14px;border:1px solid var(--acc);border-radius:999px;background:none;color:var(--acc);font:600 10px Montserrat;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
 .gnote{margin:2px 0 0;text-align:center;font:400 12px/1.5 Montserrat;color:var(--soft)}
-.gframe{width:100%;height:640px;border:0;border-radius:14px;background:#fff}
-.glink{display:block;text-align:center;font:400 12px Montserrat;color:var(--soft);text-decoration:underline}
 #gmMsg{margin:12px 0 0;text-align:center;font:italic 400 17px/1.4 "Cormorant Garamond",serif;color:var(--acc2)}
 #gmMsg:empty{display:none}
 #gmMsg.err{color:#a0463a}
@@ -637,15 +635,21 @@ sendBtn.onclick=async()=>{
 };
 
 
-// ---- Regalos → modal con pasos (API de GUEST: opciones, cuentas, transferencia y tarjeta) ----
+// ---- Regalos → modal con pasos (opciones de GUEST; transferencia a las cuentas de los novios) ----
 {
-const API='https://guest.pe/api/v1/gift/'+RSVP_KEY, PAY='https://guest.pe/regalo/'+RSVP_KEY, PAY_ORIGIN='https://guest.pe';
+const API='https://guest.pe/api/v1/gift/'+RSVP_KEY;
+// Cuentas de los novios (las del artefacto original). Las transferencias van directo a ellos; GUEST solo registra el aviso.
+const CUENTAS=[
+  {moneda:'PEN',titular:'Silvana Pérez Asalde',cuenta:'475-21726533-0-50',cci:'002-475-121726533050-25'},
+  {moneda:'USD',titular:'Silvana Pérez Asalde',cuenta:'475-71665398-1-47',cci:'002-475-171665398147-22'},
+  {moneda:'PEN',titular:'Silvana Pérez Asalde',celular:'960 588 960',etiqueta:'YAPE · PLIN'}
+];
 const modal=$('#gModal'),bodyEl=$('#gmBody'),msgEl=$('#gmMsg'),backB=$('#gBack'),nextB=$('#gNext'),openB=$('#gOpen');
 const sym={PEN:'S/',USD:'$'},AMTS=[50,100,150,200],EMAIL=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const el=(tag,props,...kids)=>{const n=document.createElement(tag);if(props)Object.assign(n,props);kids.forEach(k=>n.append(k));return n};
-const S={opts:[],cuentas:[],card:false,transf:true,step:0,optionId:null,monto:null,moneda:'PEN',nombre:'',apellidos:'',correo:'',telefono:'',metodo:null,referencia:'',done:false,sending:false,started:0};
-const steps=()=>S.card&&S.transf?['opcion','datos','metodo','pago']:['opcion','datos','pago'];
-const LABEL={opcion:'Elige tu detalle',datos:'Tus datos',metodo:'Elige cómo pagar',pago:'Pago'};
+const S={opts:[],cuentas:CUENTAS,card:false,transf:true,step:0,optionId:null,monto:null,moneda:'PEN',nombre:'',apellidos:'',correo:'',telefono:'',metodo:null,referencia:'',done:false,sending:false,started:0};
+const steps=()=>['opcion','datos','pago'];
+const LABEL={opcion:'Elige tu detalle',datos:'Tus datos',pago:'Transferencia'};
 const say=(m,err)=>{msgEl.textContent=m||'';msgEl.classList.toggle('err',!!err)};
 const money=(v,m)=>sym[m]+' '+Number(v).toFixed(2);
 const field=(ph,key,props)=>{const i=el('input',Object.assign({className:'gin',type:'text',placeholder:ph,value:S[key]},props));i.addEventListener('input',()=>{S[key]=i.value;say('')});return i};
@@ -664,9 +668,9 @@ function stepOpcion(){
 function stepDatos(){
   bodyEl.append(el('p',{className:'gmt',textContent:'Tus datos'}));
   const two=el('div',{className:'gf2'});two.append(field('Nombre','nombre',{autocomplete:'given-name',maxLength:60}),field('Apellidos','apellidos',{autocomplete:'family-name',maxLength:80}));
-  bodyEl.append(two,field(S.card?'Correo (para tu constancia)':'Correo (opcional)','correo',{type:'email',autocomplete:'email',inputMode:'email',maxLength:120}),field('Celular (opcional)','telefono',{type:'tel',autocomplete:'tel',inputMode:'tel',maxLength:20}));
-  bodyEl.append(el('p',{className:'gmt',innerHTML:'Monto <em>'+(S.card&&!S.transf?'':'(opcional)')+'</em>'}));
-  const monedas=S.card?['PEN','USD']:[...new Set(S.cuentas.map(c=>c.moneda))];
+  bodyEl.append(two,field('Correo (opcional)','correo',{type:'email',autocomplete:'email',inputMode:'email',maxLength:120}),field('Celular (opcional)','telefono',{type:'tel',autocomplete:'tel',inputMode:'tel',maxLength:20}));
+  bodyEl.append(el('p',{className:'gmt',innerHTML:'Monto <em>(opcional)</em>'}));
+  const monedas=['PEN','USD'];
   const chips=el('div',{className:'gchips'}),custom=field('Otro monto','_m',{inputMode:'decimal',maxLength:9,value:AMTS.includes(S.monto)?'':(S.monto||'')});
   const draw=()=>{chips.replaceChildren(...AMTS.map(v=>chip(sym[S.moneda]+' '+v,S.monto===v,()=>{S.monto=S.monto===v?null:v;custom.value='';draw();say('')})))};
   custom.addEventListener('input',()=>{const v=parseFloat(custom.value.replace(',','.'));S.monto=Number.isFinite(v)&&v>0?v:null;draw()});
@@ -674,44 +678,26 @@ function stepDatos(){
   else S.moneda=monedas[0]||'PEN';
   draw();bodyEl.append(chips,custom);
 }
-function stepMetodo(){
-  bodyEl.append(el('p',{className:'gmt',textContent:'Elige cómo pagar'}));
-  [['tarjeta','Tarjeta de crédito o débito','Pago inmediato y seguro con Izipay.'],['transferencia','Transferencia bancaria','Transfiere desde tu banco y registra tu regalo.']].forEach(([k,t,d])=>{
-    const b=el('button',{type:'button',className:'go pay'});b.setAttribute('aria-pressed',S.metodo===k);
-    const tx=el('span');tx.append(el('b',{textContent:t}),el('small',{textContent:d}));b.append(tx);
-    b.onclick=()=>{S.metodo=k;bodyEl.querySelectorAll('.go').forEach(x=>x.setAttribute('aria-pressed',x===b));say('')};
-    bodyEl.append(b);
-  });
-}
 const copyRow=(label,txt,val)=>{const r=el('div',{className:'grow'});const s=el('span');s.append(el('small',{textContent:label}),document.createTextNode(txt));const b=el('button',{type:'button',className:'gcopy',textContent:'Copiar'});b.onclick=async()=>{try{await navigator.clipboard.writeText(val);b.textContent='¡Copiado!'}catch(_){b.textContent='Mantén presionado'}setTimeout(()=>b.textContent='Copiar',1800)};r.append(s,b);return r};
-function payParams(){const q=new URLSearchParams();if(S.optionId)q.set('o',S.optionId);if(S.monto)q.set('m',String(S.monto));q.set('c',S.moneda);return q}
 function stepPago(){
-  if(S.metodo==='tarjeta'){
-    bodyEl.append(el('p',{className:'gmt',textContent:'Pago con tarjeta'}));
-    const f=el('iframe',{className:'gframe',title:'Pago con tarjeta',src:PAY+'?embed=1',allow:'payment *'});f.id='gFrame';
-    bodyEl.append(f,el('a',{className:'glink',href:PAY+'?'+payParams(),target:'_blank',rel:'noopener',textContent:'¿No carga? Pagar en una pestaña nueva'}));
-    return;
-  }
   const cs=S.cuentas.filter(c=>c.moneda===S.moneda);
-  bodyEl.append(el('p',{className:'gmt',textContent:'Transfiere a'}));
-  if(!cs.length){bodyEl.append(el('p',{className:'gnote',textContent:'La transferencia está disponible en soles. Vuelve al paso anterior y elige soles.'}));return}
-  cs.forEach(c=>{const a=el('div',{className:'gacc'});if(c.titular)a.append(el('p',{className:'who',textContent:c.titular}));a.append(copyRow(c.banco.toUpperCase()+' · CUENTA',c.numeroCuenta,c.numeroCuenta));if(c.numeroCuentaInterbancaria)a.append(copyRow('CCI',c.numeroCuentaInterbancaria,c.numeroCuentaInterbancaria));bodyEl.append(a)});
-  bodyEl.append(field('N.º de operación (opcional)','referencia',{maxLength:80}),el('p',{className:'gnote',textContent:'Haz tu transferencia a la cuenta indicada y luego registra tu regalo aquí: así los novios sabrán que viene de ti.'}));
+  bodyEl.append(el('p',{className:'gmt',textContent:S.moneda==='USD'?'Transfiere a la cuenta en dólares':'Transfiere a la cuenta en soles o por Yape · Plin'}));
+    cs.forEach(c=>{const a=el('div',{className:'gacc'});if(c.titular)a.append(el('p',{className:'who',textContent:c.titular}));if(c.celular)a.append(copyRow(c.etiqueta||'CELULAR',c.celular,c.celular.replace(/\s/g,'')));else{a.append(copyRow('CUENTA',c.cuenta,c.cuenta));if(c.cci)a.append(copyRow('CCI',c.cci,c.cci))}bodyEl.append(a)});
+  bodyEl.append(field('N.º de operación (opcional)','referencia',{maxLength:80}),el('p',{className:'gnote',textContent:'Haz tu transferencia y luego registra tu regalo aquí: así los novios sabrán que viene de ti.'}));
 }
 function stepOk(){
   S.done=true;
   const ok=el('div',{className:'gok'});ok.innerHTML='<span class="gsel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>';
-  ok.append(el('h3',{textContent:'¡Gracias por tu detalle!'}),el('p',{textContent:S.metodo==='tarjeta'?'Recibimos tu pago. Silvana y Martín lo recibirán con mucho cariño y te enviaremos la constancia a tu correo.':'Registramos tu regalo. Silvana y Martín lo recibirán con mucho cariño. 💍'}));
+  ok.append(el('h3',{textContent:'¡Gracias por tu detalle!'}),el('p',{textContent:'Registramos tu regalo. Silvana y Martín lo recibirán con mucho cariño. 💍'}));
   bodyEl.replaceChildren(ok);$('#gmP').hidden=true;backB.hidden=true;nextB.textContent='Cerrar';nextB.disabled=false;say('');
 }
 function render(){
   const ss=steps(),cur=ss[S.step];
   bodyEl.replaceChildren();say('');
   $('#gmS').textContent='Paso '+(S.step+1)+' de '+ss.length+' · '+LABEL[cur];$('#gmB').style.width=((S.step+1)/ss.length*100)+'%';
-  ({opcion:stepOpcion,datos:stepDatos,metodo:stepMetodo,pago:stepPago})[cur]();
+  ({opcion:stepOpcion,datos:stepDatos,pago:stepPago})[cur]();
   backB.hidden=S.step===0;
-  const card=cur==='pago'&&S.metodo==='tarjeta';
-  nextB.hidden=card;nextB.textContent=cur==='pago'?'Registrar mi regalo':'Continuar';
+  nextB.hidden=false;nextB.textContent=cur==='pago'?'Registrar mi regalo':'Continuar';
   modal.querySelector('.gmc').scrollTop=0;
 }
 function validate(cur){
@@ -719,18 +705,11 @@ function validate(cur){
   if(cur==='datos'){
     if(!S.nombre.trim()||!S.apellidos.trim())return 'Escribe tu nombre y apellidos.';
     if(S.correo.trim()&&!EMAIL.test(S.correo.trim()))return 'Ingresa un correo válido.';
-    if(S.card&&!S.transf){if(!EMAIL.test(S.correo.trim()))return 'Ingresa tu correo para enviarte la constancia.';if(!S.monto||S.monto<1)return 'Indica un monto de al menos 1.'}
-  }
-  if(cur==='metodo'){
-    if(!S.metodo)return 'Elige cómo quieres pagar.';
-    if(S.metodo==='tarjeta'){if(!EMAIL.test(S.correo.trim()))return 'Para pagar con tarjeta vuelve al paso anterior e ingresa tu correo.';if(!S.monto||S.monto<1)return 'Para pagar con tarjeta vuelve al paso anterior e indica un monto de al menos 1.'}
   }
   return null;
 }
 async function register(){
   if(S.sending)return;
-  const cs=S.cuentas.filter(c=>c.moneda===S.moneda);
-  if(!cs.length){say('Vuelve al paso anterior y elige soles.',true);return}
   const body={nombre:S.nombre.trim(),apellidos:S.apellidos.trim(),optionId:S.optionId,moneda:S.moneda,correo:S.correo.trim(),telefono:S.telefono.trim(),referencia:S.referencia.trim(),website:$('#gWeb').value,startedAt:S.started};
   if(S.monto)body.monto=S.monto;
   S.sending=true;nextB.disabled=true;say('Registrando…');
@@ -746,30 +725,20 @@ nextB.onclick=()=>{
   const ss=steps(),cur=ss[S.step],m=validate(cur);
   if(m){say(m,true);return}
   if(cur==='pago'){register();return}
-  if(cur==='datos'&&!(S.card&&S.transf))S.metodo=S.card?'tarjeta':'transferencia';
   S.step++;render();
 };
 backB.onclick=()=>{if(S.step>0){S.step--;render()}};
 function open(){
-  if(S.done){Object.assign(S,{done:false,step:0,metodo:null,referencia:''});$('#gmP').hidden=false;backB.hidden=false}
+  if(S.done){Object.assign(S,{done:false,step:0,referencia:''});$('#gmP').hidden=false;backB.hidden=false}
   S.started=Date.now();render();modal.showModal();document.documentElement.classList.add('gm-open');
 }
 openB.onclick=open;$('#gmX').onclick=()=>modal.close();
 modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
 modal.addEventListener('close',()=>document.documentElement.classList.remove('gm-open'));
-// Pago con tarjeta incrustado: la página de GUEST pide los datos por mensaje (no por la URL) y avisa al pagar
-addEventListener('message',e=>{
-  if(e.origin!==PAY_ORIGIN)return;
-  const f=document.getElementById('gFrame');if(!f||e.source!==f.contentWindow)return;
-  if(e.data&&e.data.type==='guest-gift-ready')f.contentWindow.postMessage({type:'guest-gift-prefill',data:{nombre:S.nombre.trim(),apellidos:S.apellidos.trim(),correo:S.correo.trim(),telefono:S.telefono.trim(),optionId:S.optionId,monto:S.monto,moneda:S.moneda}},PAY_ORIGIN);
-  if(e.data&&e.data.type==='guest-gift-paid')stepOk();
-});
 fetch(API).then(r=>r.ok?r.json():null).then(d=>{
   if(!d||!d.habilitado||!d.opciones.length){$('#regalos').hidden=true;return}
-  S.opts=d.opciones;S.cuentas=d.cuentas||[];
-  S.card=d.metodo_pago==='pasarela'||d.metodo_pago==='ambos';S.transf=d.metodo_pago!=='pasarela'&&S.cuentas.length>0;
-  if(!S.card&&!S.transf){$('#regalos').hidden=true;return}
-  S.optionId=S.opts[0].id;S.moneda=S.cuentas.some(c=>c.moneda==='PEN')||S.card?'PEN':S.cuentas[0].moneda;
+  S.opts=d.opciones;
+  S.optionId=S.opts[0].id;S.moneda='PEN';
   openB.hidden=false;
 }).catch(()=>{$('#regalos').hidden=true});
 }
