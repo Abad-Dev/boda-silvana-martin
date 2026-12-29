@@ -432,9 +432,6 @@ dialog.gm[open] .gmc{animation:gmIn .3s cubic-bezier(.2,.8,.2,1)}
 .rsvp{background:var(--acc) var(--noise);color:#fff}
 .rsvp .sub{color:#fff}.rsvp .lead{color:#ffffffcc}
 .rsvp .orn i{background:#ffffff55}.rsvp .orn b{background:#e8dcc4}
-.rsvp .for{margin:6px 0 0;font:500 10px Montserrat;letter-spacing:.24em;color:#ffffffb3}
-.rsvp .gn{display:block;margin:4px 0 0;font:400 clamp(40px,11vw,56px)/1.1 "Pinyon Script",cursive;color:#fff}
-.rsvp .seat{margin:8px 0 26px;font:italic 400 19px "Cormorant Garamond",serif;color:#fffffff0}
 .rq{max-width:400px;margin:0 auto;text-align:left;display:grid;gap:18px}
 .rq label.q{display:block;margin-bottom:8px;font:500 10px Montserrat;letter-spacing:.2em;color:#ffffffcc;text-align:center}
 .seg2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -457,7 +454,7 @@ dialog.gm[open] .gmc{animation:gmIn .3s cubic-bezier(.2,.8,.2,1)}
 #rsvpMsg.err{color:#ffd9d2}
 .rq .send{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:999px;background:#fdfaf3;color:var(--acc);font:600 12px Montserrat;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;box-shadow:0 12px 26px #2c331f40}
 .rsvp .dl{margin:14px 0 0;font-size:12.5px;color:#ffffffb3;text-align:center}
-.ad18{max-width:400px;margin:0 auto 30px;padding:16px 18px;border:1px solid #ffffffb3;border-radius:16px;display:grid;gap:6px;background:#ffffff12}
+.ad18{max-width:400px;margin:26px auto 30px;padding:16px 18px;border:1px solid #ffffffb3;border-radius:16px;display:grid;gap:6px;background:#ffffff12}
 .ad18 b{font:600 12px Montserrat;letter-spacing:.22em;text-transform:uppercase}
 .ad18 span{font:italic 400 17px/1.4 "Cormorant Garamond",serif;color:#fffffff0}
 .rsvp .kids{margin:0 auto;max-width:34ch;font:italic 400 18px/1.5 "Cormorant Garamond",serif;color:#fffffff0}
@@ -467,10 +464,6 @@ dialog.gm[open] .gmc{animation:gmIn .3s cubic-bezier(.2,.8,.2,1)}
   <div class="wrap">
     <h2 class="sub rv">¿Nos acompañas?</h2>
     <p class="lead rv">Confirma antes del 24 de marzo</p>
-    <div class="orn rv"><i></i><b></b><i></i></div>
-    <p class="for">CON MUCHO CARIÑO PARA</p>
-    <span class="gn" id="gName">Ti</span>
-    <p class="seat" id="gSeat">Hemos reservado 1 lugar en tu honor</p>
     <div class="ad18 rv"><b>Celebración solo para adultos</b><span>Amamos a los niños, pero en esta ocasión la celebración será sin ellos. Gracias por su comprensión.</span></div>
     <div class="rq rv">
       <div><label class="q" id="qA">¿PODRÁS ACOMPAÑARNOS?</label>
@@ -592,12 +585,10 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)addEventListener('scr
 // copiar
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='¡Copiado!'}catch(_){b.textContent='Mantén presionado'}setTimeout(()=>b.textContent='Copiar',1800)});
 
-// invitado personalizado: ?invitado=Ana y Luis&pases=2
-let name='Ti',pases=1;
-try{const q=new URLSearchParams(location.search);if(q.get('invitado'))name=q.get('invitado');if(q.get('pases'))pases=Math.max(1,Math.min(10,parseInt(q.get('pases'))||1))}catch(e){}
+// pases personalizados: ?pases=2
+let pases=1;
+try{const q=new URLSearchParams(location.search);if(q.get('pases'))pases=Math.max(1,Math.min(10,parseInt(q.get('pases'))||1))}catch(e){}
 const pl=pases>1;
-$('#gName').textContent=name;
-$('#gSeat').textContent=pl?`Hemos reservado ${pases} lugares en su honor`:'Hemos reservado 1 lugar en tu honor';
 $('#qA').textContent=pl?'¿PODRÁN ACOMPAÑARNOS?':'¿PODRÁS ACOMPAÑARNOS?';
 $('#ySi').textContent=pl?'Sí, asistiremos':'Sí, asistiré';$('#yNo').textContent=pl?'No podremos ir':'No podré ir';
 let yes=true,cnt=pases;
