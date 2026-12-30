@@ -523,10 +523,10 @@ footer p{margin:0;font:italic 19px "Cormorant Garamond",serif;color:var(--soft)}
 .music .eq i:nth-child(2){animation-delay:-.3s;animation-duration:.7s}
 .music .eq i:nth-child(3){animation-delay:-.6s;animation-duration:1.1s}
 @keyframes music-eq{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
-.music-hint{display:flex;align-items:center;gap:6px;padding:9px 10px 9px 17px;border-radius:999px;background:#fdfaf3;border:1px solid #d9c6a2;box-shadow:0 8px 20px #0002;color:var(--ink);font:italic 500 18px/1 "Cormorant Garamond",serif;white-space:nowrap;pointer-events:none;animation:music-nudge 1.4s ease-in-out infinite;transition:opacity .45s ease,transform .45s ease,visibility .45s}
-.music-hint svg{width:30px;height:18px;flex:none;fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.music-hint{display:flex;align-items:center;gap:6px;padding:8px 10px 8px 15px;border-radius:999px;background:#fdfaf3;border:1px solid #d9c6a2;box-shadow:0 8px 20px #0002;color:var(--ink);font:italic 500 16px/1 "Cormorant Garamond",serif;white-space:nowrap;pointer-events:none;animation:music-nudge 1.4s ease-in-out infinite;transition:opacity .45s ease,transform .45s ease,visibility .45s}
+.music-hint svg{width:18px;height:14px;flex:none;fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .music-hint.is-gone{opacity:0;visibility:hidden;transform:translateX(14px);animation:none}
-@keyframes music-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+@keyframes music-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
 @media (prefers-reduced-motion:reduce){.music::after,.music .eq i,.music-hint{animation:none}}
 </style>
 <section class="end">
@@ -767,7 +767,7 @@ document.querySelectorAll('.rv,#envl').forEach(el=>io.observe(el));
 <!-- MÚSICA DE FONDO -->
 <audio id="bgMusic" src="audio/ordinary.mp3" loop preload="none"></audio>
 <div class="music-dock">
-  <div class="music-hint" id="musicHint" aria-hidden="true"><span>Toca para escuchar</span><svg viewBox="0 0 30 18"><path d="M2 9h24M19 2l7 7-7 7"/></svg></div>
+  <div class="music-hint" id="musicHint" aria-hidden="true"><span>Toca y escucha</span><svg viewBox="0 0 18 14"><path d="M2 7h13M10 2l5 5-5 5"/></svg></div>
   <button type="button" class="music" id="musicBtn" aria-pressed="false" aria-label="Reproducir música">
     <svg class="ic-off" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
     <span class="ic-on eq" aria-hidden="true"><i></i><i></i><i></i></span>
